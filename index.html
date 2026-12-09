@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07070A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="祺遇星球">
+  <meta name="description" content="如祺出行 · 祺遇星球集卡活动：每次打车掉落卡包，撕开随机获得 5 张伙伴卡，集卡兑换车费券。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230A0A0E'/><circle cx='16' cy='15' r='5' fill='%23FFC02E'/><path d='M16 24c4-5 4-9 0-9s-4 4 0 9z' fill='%23FFC02E'/></svg>">
+  <title>祺遇星球 · 如祺出行集卡季</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">祺</span>
+      <b>如祺出行</b>
+      <span>· 祺遇星球</span>
+    </div>
+    <button class="rule-btn" id="ruleBtn">
+      <svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.4"/><path d="M10 9v5M10 6.2v.6" stroke-linecap="round"/></svg>
+      规则
+    </button>
+  </header>
+
+  <!-- ========== 首页 ========== -->
+  <section class="view is-active" id="view-home">
+    <div class="hero">
+      <span class="hero-kicker"><i></i>祺遇星球 · 第一季</span>
+      <h1>每一次出发<br>都<em>遇见一位伙伴</em></h1>
+      <p class="hero-sub">行程结束掉落一个卡包，撕开随机获得 5 张伙伴卡。集齐 12 位，兑换车费券。</p>
+      <div class="hero-pack" id="heroPack" aria-hidden="true"></div>
+    </div>
+
+    <div class="pack-count">
+      <div class="pc-left">
+        <div class="lab">我的卡包</div>
+        <div class="pc-num"><b id="homePacks">0</b><span>个待拆</span></div>
+      </div>
+      <button class="btn-primary" id="startPackBtn">立即拆包</button>
+    </div>
+
+    <div class="collect-row">
+      <span class="lab">图鉴</span>
+      <div class="bar"><i id="homeCollectFill"></i></div>
+      <span class="num" id="homeCollectNum">0/12</span>
+    </div>
+    <div class="dots" id="homeDots">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <div class="section-title">
+      <h2>任务中心</h2>
+      <span class="more">每日 0 点刷新</span>
+    </div>
+    <div class="tasks">
+      <div class="task" data-task="sign">
+        <div class="task-ico">签</div>
+        <div class="task-main"><b>每日签到</b><span>连签 7 天额外送 1 包</span></div>
+        <button class="task-btn">领取</button>
+      </div>
+      <div class="task" data-task="rate">
+        <div class="task-ico alt">评</div>
+        <div class="task-main"><b>评价最近一单</b><span>完成后回到这里领卡包</span></div>
+        <button class="task-btn ghost">去评价</button>
+      </div>
+      <div class="task" data-task="invite">
+        <div class="task-ico alt">邀</div>
+        <div class="task-main"><b>邀请好友打车</b><span>好友首单完成后双方各得 1 包</span></div>
+        <button class="task-btn ghost">去邀请</button>
+      </div>
+      <div class="task" data-task="ride">
+        <div class="task-ico">连</div>
+        <div class="task-main"><b>连续打车 3 天</b><span>进度 0/3 · 完成得 2 包</span></div>
+        <button class="task-btn ghost">去打车</button>
+      </div>
+    </div>
+
+    <p style="margin:18px 0 0;font-size:11px;line-height:1.7;color:var(--txt-3)">
+      活动时间 12.10 – 12.23 · 卡片与卡券仅限本账号 · 掉落概率见「规则」
+    </p>
+  </section>
+
+  <!-- ========== 开包 ========== -->
+  <section class="view" id="view-pack">
+    <div class="back-bar">
+      <button class="icon-btn" id="backHome" aria-label="返回">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11.5 4.5 6 10l5.5 5.5"/></svg>
+      </button>
+      <span class="open-count" id="openIndex">第 1 包</span>
+      <span style="flex:1"></span>
+      <span class="pity-pill" id="pityText">距必出金卡 10 包</span>
+    </div>
+
+    <div class="stage" id="packStage"></div>
+    <div class="fan" id="fan"></div>
+    <p class="gesture-hint" id="gestureHint">◀ 按住封口向右拖动 ▶</p>
+
+    <div class="pack-actions" id="packActions" style="display:none">
+      <button class="btn-ghost" id="flipAllBtn">一键翻开</button>
+      <button class="btn-ghost" id="freshPackBtn">换一包</button>
+    </div>
+
+    <div class="result" id="packResult" hidden>
+      <h3>本包收获</h3>
+      <div class="result-chips" id="resultChips"></div>
+      <p style="margin-top:10px;font-size:11.5px;color:var(--txt-3)" id="resultNew"></p>
+      <div class="result-actions">
+        <button class="btn-ghost" id="toAlbumBtn">去卡册</button>
+        <button class="btn-primary" id="againBtn">再来一包</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 卡册 ========== -->
+  <section class="view" id="view-album">
+    <div class="album-head">
+      <div>
+        <h2>祺遇星球</h2>
+        <p>一季 12 位伙伴 · 集齐解锁终极大奖</p>
+      </div>
+      <div class="album-stat">
+        <div><b id="albumCount">0</b><span>/12</span></div>
+        <p>累计 <em id="albumTotal" style="font-style:normal;color:var(--txt-2)">0</em> 张</p>
+      </div>
+    </div>
+    <div class="album-grid" id="albumGrid"></div>
+    <p class="album-tip">
+      重复卡可以留着兑换车费券，也能赠送给好友补齐最后一张。金色与彩虹卡出现时会有专门的出货动效 —— 一包开出两张金，是可以截图发群里的那种。
+    </p>
+  </section>
+
+  <!-- ========== 兑换 ========== -->
+  <section class="view" id="view-exchange">
+    <div class="section-title">
+      <h2>兑换所</h2>
+      <span class="more">券有效期 7 天</span>
+    </div>
+    <div class="ex-card" id="exRows"></div>
+
+    <div class="section-title">
+      <h2>我的券</h2>
+      <span class="more" id="ticketCount"></span>
+    </div>
+    <div id="tickets"></div>
+
+    <p style="margin-top:20px;font-size:11px;line-height:1.7;color:var(--txt-3)">
+      卡券不可叠加、不找零、不与其它优惠同享。兑换后卡片立即扣除，已兑换的卡不可退回。
+    </p>
+  </section>
+
+  <nav class="tabbar">
+    <button class="tab on" data-go="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 10.2 12 4l8 6.2v9a1 1 0 0 1-1 1h-4.6v-5.6H9.6v5.6H5a1 1 0 0 1-1-1z"/></svg>
+      <span class="tab-label">活动</span>
+    </button>
+    <button class="tab" data-go="album">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="3.4" width="16" height="17.2" rx="2.4"/><path d="M8.4 3.4v17.2M12.4 8.6h4.2M12.4 12.2h3"/></svg>
+      <span class="tab-label">卡册</span>
+    </button>
+    <button class="tab" data-go="exchange">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3.4 9.4h17.2M4.6 5.6h14.8v14a1 1 0 0 1-1 1H5.6a1 1 0 0 1-1-1z"/><path d="M9 5.6c0-1.2.9-2 2-2h2c1.1 0 2 .8 2 2"/></svg>
+      <span class="tab-label">兑换</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+  <canvas class="fx" id="fx"></canvas>
+</div>
+
+<div class="sheet-mask" id="sheetMask"></div>
+
+<!-- 规则 -->
+<div class="sheet" data-sheet="rule">
+  <div class="grabber"></div>
+  <h2>活动规则</h2>
+  <p class="sub">祺遇星球 · 第一季 · 2026.12.10 – 12.23</p>
+  <ol class="rule-list">
+    <li><b>怎么得卡包</b>：行程支付成功后掉落 1 个卡包，每包固定 5 张卡；单账号每日最多 3 包。签到、评价、邀请好友、连续打车可额外获得。</li>
+    <li><b>稀有度</b>：铜 / 银 / 金 / 彩 四档，每包保底 1 张银卡及以上。</li>
+    <li><b>保底机制</b>：连续 9 包未开出金卡，第 10 包必出 1 张金卡；连续 49 包未出彩卡，第 50 包必出。</li>
+    <li><b>兑换</b>：铜 15 张 → 2 元券；银 10 张 → 5 元券；金 5 张 → 8 元券；彩 1 张 → 20 元免单券。</li>
+    <li><b>卡券</b>：兑换后 7 天内有效，满减门槛见券面，不可叠加、不找零、不与其它优惠同享。</li>
+    <li><b>限制</b>：卡片与卡券仅限本账号使用。取消 / 退款订单不发放卡包，风控标记订单将回收已发卡片。</li>
+    <li><b>说明</b>：本页面为活动交互 Demo，进度保存在当前浏览器本地，不含真实订单与券码。</li>
+  </ol>
+
+  <table class="rate-table">
+    <thead><tr><th>稀有度</th><th>单卡掉落概率</th><th>每包期望</th></tr></thead>
+    <tbody>
+      <tr><td>铜卡</td><td>68%</td><td>3.4 张</td></tr>
+      <tr><td>银卡</td><td>24%</td><td>1.2 张</td></tr>
+      <tr><td>金卡</td><td>7.5%</td><td>0.38 张</td></tr>
+      <tr><td>彩卡</td><td>0.5%</td><td>0.025 张</td></tr>
+    </tbody>
+  </table>
+
+  <div style="display:flex;gap:10px;margin-top:18px">
+    <button class="btn-ghost sheet-close" style="flex:1">知道了</button>
+    <button class="btn-ghost" id="resetBtn" style="flex:none;opacity:.6">重置存档</button>
+  </div>
+</div>
+
+<!-- 卡片详情 -->
+<div class="sheet" data-sheet="detail">
+  <div class="grabber"></div>
+  <div id="detailBody"></div>
+  <button class="btn-primary sheet-close" style="width:100%;margin-top:18px">收下</button>
+</div>
+
+<script src="assets/cards-art.js"></script>
+<script src="assets/cards.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
