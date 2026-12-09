@@ -1,5 +1,6 @@
 name: Deploy to GitHub Pages
 
+# 手动重跑：Actions 页 → Deploy to GitHub Pages → Run workflow
 on:
   push:
     branches: [main]
@@ -24,7 +25,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Prepare assets (卡面素材 / 样式 / 主脚本)
+      - name: Prepare assets
         run: python3 tools/prepare-assets.py
 
       # 首次构建后把生成的资源写回仓库，之后就完全自包含，不再依赖外部地址
