@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -26,6 +26,19 @@ jobs:
 
       - name: Prepare assets (卡面素材 / 样式 / 主脚本)
         run: python3 tools/prepare-assets.py
+
+      # 首次构建后把生成的资源写回仓库，之后就完全自包含，不再依赖外部地址
+      - name: Cache generated assets back to repo
+        run: |
+          if [ -n "$(git status --porcelain assets)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets
+            git commit -m "chore: 生成并缓存站点资源 [skip ci]"
+            git push
+          else
+            echo "assets 已是最新，无需写回"
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
